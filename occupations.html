@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Random Job for Kids</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      background: #f1f5f9;
+      padding: 40px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 16px;
+      border-radius: 12px;
+      border: none;
+      background: #16a34a;
+      color: white;
+      cursor: pointer;
+    }
+    .card {
+      margin-top: 30px;
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      display: inline-block;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    .zh {
+      font-size: 36px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    .pinyin {
+      font-size: 20px;
+      color: #555;
+    }
+    .en {
+      font-size: 16px;
+      color: #888;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🧑‍🚀 Random Job</h1>
+<button onclick="generate()">Generate</button>
+
+<div id="card"></div>
+
+<script>
+const jobs = [
+  { zh: "老师", pinyin: "Lǎoshī", en: "Teacher" },
+  { zh: "医生", pinyin: "Yīshēng", en: "Doctor" },
+  { zh: "护士", pinyin: "Hùshi", en: "Nurse" },
+  { zh: "警察", pinyin: "Jǐngchá", en: "Police Officer" },
+  { zh: "消防员", pinyin: "Xiāofángyuán", en: "Firefighter" },
+  { zh: "科学家", pinyin: "Kēxuéjiā", en: "Scientist" },
+  { zh: "工程师", pinyin: "Gōngchéngshī", en: "Engineer" },
+  { zh: "厨师", pinyin: "Chúshī", en: "Chef" },
+  { zh: "画家", pinyin: "Huàjiā", en: "Artist" },
+  { zh: "音乐家", pinyin: "Yīnyuèjiā", en: "Musician" },
+  { zh: "作家", pinyin: "Zuòjiā", en: "Writer" },
+  { zh: "摄影师", pinyin: "Shèyǐngshī", en: "Photographer" },
+  { zh: "运动员", pinyin: "Yùndòngyuán", en: "Athlete" },
+  { zh: "演员", pinyin: "Yǎnyuán", en: "Actor" },
+  { zh: "舞蹈家", pinyin: "Wǔdǎojiā", en: "Dancer" },
+  { zh: "飞行员", pinyin: "Fēixíngyuán", en: "Pilot" },
+  { zh: "宇航员", pinyin: "Yǔhángyuán", en: "Astronaut" },
+  { zh: "农民", pinyin: "Nóngmín", en: "Farmer" },
+  { zh: "园丁", pinyin: "Yuándīng", en: "Gardener" },
+  { zh: "图书管理员", pinyin: "Túshū guǎnlǐyuán", en: "Librarian" }
+];
+
+function generate() {
+  const j = jobs[Math.floor(Math.random() * jobs.length)];
+  document.getElementById("card").innerHTML = `
+    <div class="card">
+      <div class="zh" onclick="speak('${j.zh}','zh-CN')">${j.zh}</div>
+      <div class="pinyin">${j.pinyin}</div>
+      <div class="en" onclick="speak('${j.en}','en-US')">${j.en}</div>
+      <div style="margin-top:10px;color:#999;font-size:12px;">
+        Click Chinese or English to listen
+      </div>
+    </div>
+  `;
+}
+
+function speak(text, lang) {
+  const utter = new SpeechSynthesisUtterance(text);
+  utter.lang = lang;
+  utter.rate = 0.9;
+  window.speechSynthesis.cancel();
+  window.speechSynthesis.speak(utter);
+}
+</script>
+
+</body>
+</html>
